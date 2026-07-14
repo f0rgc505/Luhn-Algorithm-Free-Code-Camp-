@@ -1,0 +1,33 @@
+def verify_card_number(card_num):
+    cleaned_list = card_num.replace("-", " ").replace(" ", "")
+    digit_list = []
+    
+    #Adds integer numbers to a new list 
+    for i in cleaned_list:
+        digit_list.append(int(i))
+    
+    total = 0
+    #Need to start from the far right, go left and skip every other one
+    for i in range(len(digit_list) -1, -1, -1):
+        digit = digit_list[i]
+
+        if (len(digit_list) - 1 - i) % 2 == 1:
+            digit *= 2
+            if digit > 9:
+                digit -= 9
+        total += digit
+
+    if total % 10 == 0:
+        return 'VALID!'
+    else:
+        return 'INVALID!'
+
+
+   
+    
+
+
+
+   
+    
+verify_card_number('453914889')
